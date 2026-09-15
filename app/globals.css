@@ -1,0 +1,210 @@
+@import "tailwindcss";
+
+:root {
+  --color-bg: #0b0703;
+  --color-bg-elev: #16100a;
+  --color-bg-elev-2: #1e1610;
+  --color-border: rgba(255, 158, 64, 0.32);
+  --color-border-strong: rgba(255, 187, 107, 0.75);
+  --color-amber: #ff9d33;
+  --color-amber-bright: #ffcf8f;
+  --color-text: #e8d9c2;
+  --color-text-dim: #9c8465;
+  --color-glow: rgba(255, 157, 51, 0.22);
+}
+
+@theme inline {
+  --color-background: var(--color-bg);
+  --color-foreground: var(--color-text);
+  --font-sans: var(--font-mono);
+  --font-mono: var(--font-mono);
+  --font-display: var(--font-display);
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+}
+
+body {
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-mono), ui-monospace, monospace;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: rgba(255, 157, 51, 0.35);
+  color: #fff8ec;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-bg);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-border);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-border-strong);
+}
+
+/* ---------- typography helpers ---------- */
+
+.font-display {
+  font-family: var(--font-display), var(--font-mono), monospace;
+}
+
+.eyebrow {
+  color: var(--color-text-dim);
+  font-size: 0.72rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+.eyebrow::before {
+  content: "// ";
+  color: var(--color-amber);
+}
+
+.amber-text {
+  color: var(--color-amber-bright);
+}
+
+/* ---------- panels (boxed, sharp-cornered CRT panels) ---------- */
+
+.panel {
+  background: var(--color-bg-elev);
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.4) inset;
+}
+
+.panel-hover {
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.panel-hover:hover {
+  border-color: var(--color-border-strong);
+  box-shadow: 0 0 32px var(--color-glow);
+  transform: translateY(-2px);
+}
+
+.panel-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  column-gap: 1rem;
+  row-gap: 0.3rem;
+  padding: 0.6rem 1rem;
+  border-bottom: 1px solid var(--color-border);
+  font-size: 0.72rem;
+  color: var(--color-text-dim);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* ---------- tags ---------- */
+
+.tag {
+  background: rgba(255, 157, 51, 0.1);
+  border: 1px solid var(--color-border);
+  color: var(--color-amber);
+  padding: 2px 10px;
+  border-radius: 4px;
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+}
+
+/* ---------- bracket hotkey buttons ---------- */
+
+.btn-bracket {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.5rem 1rem;
+  border: 1px solid var(--color-border);
+  border-radius: 4px;
+  color: var(--color-text);
+  font-size: 0.8rem;
+  letter-spacing: 0.02em;
+  transition: border-color 0.2s ease, background 0.2s ease, color 0.2s ease;
+}
+
+.btn-bracket:hover {
+  border-color: var(--color-border-strong);
+  background: rgba(255, 157, 51, 0.08);
+  color: var(--color-amber-bright);
+}
+
+.btn-bracket .key {
+  color: var(--color-amber);
+  font-weight: 700;
+}
+
+.btn-bracket-primary {
+  background: rgba(255, 157, 51, 0.14);
+  border-color: var(--color-border-strong);
+  color: var(--color-amber-bright);
+}
+
+/* ---------- blinking terminal cursor ---------- */
+
+.blink-cursor {
+  display: inline-block;
+  width: 0.55em;
+  height: 0.68em;
+  margin-left: 0.15em;
+  vertical-align: baseline;
+  background: var(--color-amber);
+  animation: blink 1.1s steps(1) infinite;
+}
+
+@keyframes blink {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+
+/* ---------- fade up (kept from previous design) ---------- */
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.fade-up {
+  animation: fadeUp 0.5s ease forwards;
+}
+
+.fade-up-delay-1 { animation-delay: 0.05s; opacity: 0; }
+.fade-up-delay-2 { animation-delay: 0.1s; opacity: 0; }
+.fade-up-delay-3 { animation-delay: 0.15s; opacity: 0; }
+.fade-up-delay-4 { animation-delay: 0.2s; opacity: 0; }
+
+/* ---------- quoted feedback (e.g. supervisor evaluation) ---------- */
+
+.manager-quote {
+  margin-top: 0.6rem;
+  padding: 0.65rem 0.9rem;
+  border-left: 2px solid var(--color-border-strong);
+  background: rgba(255, 157, 51, 0.05);
+  font-style: italic;
+  color: var(--color-text-dim);
+  font-size: 0.92em;
+  line-height: 1.6;
+}
+
+.manager-quote cite {
+  display: block;
+  margin-top: 0.5rem;
+  font-style: normal;
+  font-size: 0.75em;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-amber);
+}
