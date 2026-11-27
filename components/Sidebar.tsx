@@ -163,7 +163,7 @@ export default function Sidebar() {
         </nav>
 
         <div className="px-6 py-5 border-t border-[color:var(--color-border)] text-[0.65rem] tracking-widest uppercase text-[color:var(--color-text-dim)]">
-          build 2026.09
+          build 2026.11
         </div>
       </aside>
     </>

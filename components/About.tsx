@@ -1,27 +1,27 @@
 const skillGroups = [
   {
     label: "Languages",
-    skills: ["C", "Java", "Python", "JavaScript", "Node.js", "Lua", "Assembly", "Bash", "HTML", "CSS"],
+    skills: ["C", "Java", "Python", "JavaScript", "TypeScript", "SQL", "Lua", "Assembly", "Bash", "HTML/CSS"],
+  },
+  {
+    label: "Frameworks",
+    skills: ["Node.js/Express", "Vue 3/Nuxt", "FastAPI"],
   },
   {
     label: "AI & Performance",
-    skills: ["Ryzen AI", "NPU Deployment", "LLM Tool-Calling / Agents", "Prompt Engineering", "Benchmarking", "KPI Analysis"],
+    skills: ["LLM tool-calling and agents", "Multi-agent orchestration", "MCP", "Prompt engineering", "Ryzen AI NPU deployment", "Benchmarking"],
   },
   {
-    label: "Web & APIs",
-    skills: ["REST API Design", "OAuth 2.0", "Microsoft Graph API", "Atlassian REST APIs", "Webhook & Polling Architecture"],
-  },
-  {
-    label: "Tools & Platforms",
-    skills: ["GitHub", "GitHub Actions", "JIRA", "Confluence", "Azure", "VS Code", "Eclipse", "Replit", "Linux", "Windows"],
+    label: "Web, Cloud & APIs",
+    skills: ["REST API design", "OAuth 2.0", "Microsoft Graph API", "Microsoft Entra ID", "SharePoint", "Azure App Service", "Atlassian REST APIs", "Webhook and polling architecture"],
   },
   {
     label: "Testing & QA",
-    skills: ["Unit Testing (Jest)", "End-to-End Testing", "Automated Test Scripting", "Bug Reproduction", "CRB Troubleshooting", "Hardware Debugging"],
+    skills: ["Jest (built a 3,000-test suite)", "Vitest", "pytest", "End-to-end testing", "Test automation", "Bug reproduction", "Hardware debugging"],
   },
   {
-    label: "Systems & OS",
-    skills: ["Windows", "Linux", "BIOS Updates", "Driver Installation", "Hardware Troubleshooting"],
+    label: "Tools",
+    skills: ["Git/GitHub", "GitHub Actions", "JIRA", "Confluence", "VS Code", "Postman", "Linux", "Windows"],
   },
   {
     label: "Relevant Coursework",
@@ -48,11 +48,18 @@ export default function About() {
             features for an internal AI assistant now used by roughly{" "}
             <span className="amber-text font-medium">200 people</span>. I
             came in without Node.js, REST API, or OAuth experience and
-            picked all of it up on the job, shipping around 15,000 lines of
-            production code and tests. My manager&apos;s term-end
-            evaluation confirmed I met all five of my formal learning
-            goals, spanning teamwork, communication, and independent
-            problem-solving.
+            picked all of it up on the job. Since then I&apos;ve designed
+            and built the assistant&apos;s integration with AMD&apos;s
+            project-management web app, from the secure service-to-service
+            connection between the two to the chat panel inside it,
+            shipping around{" "}
+            <span className="amber-text font-medium">15,000 lines</span> of
+            production code and tests, and building the test suite from
+            scratch to about{" "}
+            <span className="amber-text font-medium">3,000 tests</span>. My
+            mentor&apos;s term-end evaluation confirmed I met all five
+            of my formal learning goals, spanning teamwork, communication,
+            and independent problem-solving.
           </p>
           <p>
             I&apos;m a Computer Science student at the{" "}
@@ -63,8 +70,8 @@ export default function About() {
             and a spot on the{" "}
             <span className="amber-text font-medium">
               Dean&apos;s Honour List
-            </span>
-            .
+            </span>{" "}
+            in both first and second year.
           </p>
           <p>
             Outside of that, I build games and tinker with hardware for

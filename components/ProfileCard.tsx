@@ -29,8 +29,8 @@ export default function ProfileCard() {
             <p className="mt-3 text-sm leading-relaxed text-[color:var(--color-text)]">
               CS student, AI specialization &middot; Software Developer
               Co-op <span className="amber-text">@ AMD</span>. Building
-              full-stack features for an internal AI assistant used by
-              200+ people.
+              an internal AI assistant used by 200+ people, and its
+              integration with AMD&apos;s project-management web app.
             </p>
 
             <div className="mt-5 flex flex-wrap gap-2">
